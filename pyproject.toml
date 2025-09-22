@@ -1,0 +1,17 @@
+[project]
+name = "test-uvproject"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "aiomysql>=0.2.0",
+    "cryptography>=46.0.1",
+    "dotenv>=0.9.9",
+    "fastapi>=0.117.1",
+    "google-adk>=1.14.1",
+    "google-generativeai>=0.8.5",
+    "httpx>=0.28.1",
+    "sqlalchemy>=2.0.43",
+    "uvicorn>=0.36.0",
+]

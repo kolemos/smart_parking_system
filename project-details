@@ -1,0 +1,126 @@
+Assignment: Smart Parking System (Advanced Level)
+Problem Statement:
+
+Design and implement a RESTful API for a Smart Parking System using Spring Boot, allowing vehicle entry, exit, space availability tracking, and advanced features such as dynamic pricing, reservation management, caching, security, and API documentation.
+Requirements:
+1. API Endpoints (CRUD & Features)
+
+    Vehicle Entry → POST /api/parking/entry
+
+    Vehicle Exit & Fee Calculation → POST /api/parking/exit/{ticketId}
+
+    Get Available Parking Slots → GET /api/parking/available
+
+    Reserve a Parking Slot → POST /api/parking/reserve
+
+    Cancel a Reservation → DELETE /api/parking/reserve/{id}
+
+    Search Vehicles by License Plate → GET /api/parking/search?query={licensePlate}
+
+    Get Parking History for a Vehicle → GET /api/parking/history/{licensePlate}
+
+2. Data Model
+
+@Entity
+@Table(name = "parking_slots")
+public class ParkingSlot {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @NotBlank
+    private String slotNumber;
+
+    @Enumerated(EnumType.STRING)
+    private SlotType slotType; // COMPACT, REGULAR, LARGE, ELECTRIC
+
+    private boolean isOccupied;
+    
+    private String occupiedByLicensePlate;
+
+    private LocalDateTime occupiedAt;
+
+    private LocalDateTime reservedUntil;
+    
+    // Getters, Setters, Constructors
+}
+
+@Entity
+@Table(name = "parking_tickets")
+public class ParkingTicket {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @NotBlank
+    private String licensePlate;
+
+    private LocalDateTime entryTime;
+    
+    private LocalDateTime exitTime;
+    
+    private BigDecimal feeCharged;
+
+    private String slotNumber;
+    
+    // Getters, Setters, Constructors
+}
+
+3. Security Implementation
+
+    JWT Authentication to secure parking entry/exit actions.
+
+    Role-Based Access Control (RBAC):
+
+        Admin: Can view all parking data, manage slots, and update pricing.
+
+        User: Can only reserve/cancel reservations and retrieve their parking history.
+
+4. Exception Handling
+
+    Implement a Global Exception Handler (@ControllerAdvice) for:
+
+        Invalid slot selection (400)
+
+        Attempt to park in a full parking lot (409)
+
+        Unauthorized API access (401)
+
+        System errors (500)
+
+5. Performance & Best Practices
+
+    Caching (Redis) for frequently accessed data like available slots.
+
+    Dynamic Pricing Calculation based on duration and parking type.
+
+    Pagination & Sorting for parking history records.
+
+    DTOs & MapStruct for clean API response handling.
+
+    Swagger Documentation following OpenAPI standards.
+
+6. Unit & Integration Tests
+
+    JUnit 5 & Mockito for testing services and repositories.
+
+    Spring Boot Test for API testing.
+
+7. Database & Deployment
+
+    H2 Database (in-memory) for development.
+
+    PostgreSQL for production.
+
+    Dockerization: Provide Dockerfile and docker-compose.yml.
+
+Assessment Criteria
+
+✅ Code Quality – Clean, modular, well-structured code.
+✅ Security – JWT, RBAC using Spring Security.
+✅ Exception Handling – Centralized error management.
+✅ Performance – Caching, pagination, DTO usage.
+✅ Testing Coverage – Unit & integration tests.
+✅ Design Patterns – SOLID principles, layered architecture.
+✅ Scalability & Maintainability – Easily extendable system.
+✅ Dockerization & CI/CD Readiness – Deployable with Docker.
