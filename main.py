@@ -5,6 +5,7 @@ from sqlalchemy import text
 import uvicorn
 from dotenv import load_dotenv
 load_dotenv()
+from app_agent.agent import  run_agent , get_session_id , run_prompt
 
 
 app = FastAPI(title="Smart Parking System")
@@ -30,26 +31,13 @@ app.include_router(parking.router)
 def root():
     return {"message": "Smart Parking System is running"}
 
-
-# New endpoint to chat with LLM agent
-# @app.post("/api/agent/query")
-# async def ask_agent(query: str):
-#     results = []
-#     async for event in run_agent_query(query):
-#         if event.is_text:
-#             results.append({"type": "response", "content": event.text})
-#     return {"answers": results}
-
-# @app.post("/ask-agent")
-# async def ask_agent(query: str):
-#     results = []
-#     async for event in agent.run_async(
-#         user_id="user123",
-#         session_id="session123",
-#         new_message=query
-#     ):
-#         results.append(event)
-#     return {"events": [str(r) for r in results]}
+# 8 app agent route
+@app.get("/agent")
+async def query_agent(query: str,user_id: str):
+    # response = await run_agent(query, user_id) 
+    session_id = await get_session_id(user_id)
+    response = await run_prompt(session_id, query, user_id)
+    return {"query": query, "response": response}
 
 
 def main():

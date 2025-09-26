@@ -2,4 +2,8 @@
 
 
 uv run main.py # run project
-adk web  # run agent
+  check routes   http://127.0.0.1:8001/docs
+  chat with agent  http://127.0.0.1:8001/docs#/default/query_agent_agent_get
+
+
+adk web  # run llm_agent
